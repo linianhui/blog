@@ -64,6 +64,12 @@
         </td>
       </tr>
       <tr>
+        <td><label>涨跌</label></td>
+        <td>
+          <el-checkbox v-model="priceChangeRatio" @change="refreshKLine">涨跌幅</el-checkbox>
+        </td>
+      </tr>
+      <tr>
         <td colspan="2">
           <el-button type="primary" @click="renderKLine" :disabled="loading" size="small">查看K线</el-button>
         </td>

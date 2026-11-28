@@ -6,6 +6,8 @@ var klineMadiffChart = echarts.init(this.klineMadiffChartDiv);
 var klineCountChart = echarts.init(this.klineCountChartDiv);
 var klineObvChart = echarts.init(this.klineObvChartDiv);
 //var klineKdjChart = echarts.init(this.klineKdjChartDiv);
+var lastKlineData;
+var lastKlineParam;
 
 var charts = [klineChart, klineMacdChart, klineMadiffChart, klineCountChart, klineObvChart];
 onChartDispatchDataZoom(charts);
@@ -18,6 +20,7 @@ new Vue({
         symbol: '000001',
         period: '日线',
         adjust: '前复权',
+        priceChangeRatio: true,
         symbolHistory: {},
         loading: false,
         apiKey: ''
@@ -79,27 +82,38 @@ new Vue({
             self.loading = true;
             getKlineData(param, function (data) {
                 console.log('getKlineData', data);
-                var klineDataConfig = kline.defaultKlineConfig();
-                var klineData = buildKLineData(param, data, klineDataConfig);
-                klineData.meta = data.meta;
-                klineData.config = klineDataConfig;
-                klineData.config.color = buildKlineColorConfig();
-                var count = klineData.count >= 240 ? klineData.count : 240;
-                klineData.config.zoomStart = Math.max(0, (klineData.count - 240) * 100 / klineData.count);
-
-                calculateKLine(klineData);
-
-                klineChart.setOption(buildKLineChartOption(klineData));
-                klineMacdChart.setOption(buildKLineMacdChartOption(klineData));
-                klineMadiffChart.setOption(buildKLineMadiffChartOption(klineData));
-                klineCountChart.setOption(buildKLineCountChartOption(klineData));
-                klineObvChart.setOption(buildKLineObvChartOption(klineData));
-                // klineKdjChart.setOption(buildKLineKdjChartOption(klineData));
+                lastKlineData = data;
+                lastKlineParam = param;
+                self.renderKLineData(data, param);
                 self.loading = false;
                 document.getElementById('stockName').innerHTML =
                     data.meta.name + ' ' + data.exchange.name;
                 self.saveSymbolHistory(param.symbol, data.meta.name);
             });
+        },
+        refreshKLine: function () {
+            if (lastKlineData && lastKlineParam) {
+                this.renderKLineData(lastKlineData, lastKlineParam);
+            }
+        },
+        renderKLineData: function (data, param) {
+            var klineDataConfig = kline.defaultKlineConfig();
+            klineDataConfig.priceChangeRatio = this.priceChangeRatio;
+            var klineData = buildKLineData(param, data, klineDataConfig);
+            klineData.meta = data.meta;
+            klineData.config = klineDataConfig;
+            klineData.config.color = buildKlineColorConfig();
+            var count = klineData.count >= 240 ? klineData.count : 240;
+            klineData.config.zoomStart = Math.max(0, (klineData.count - 240) * 100 / klineData.count);
+
+            calculateKLine(klineData);
+
+            klineChart.setOption(buildKLineChartOption(klineData));
+            klineMacdChart.setOption(buildKLineMacdChartOption(klineData));
+            klineMadiffChart.setOption(buildKLineMadiffChartOption(klineData));
+            klineCountChart.setOption(buildKLineCountChartOption(klineData));
+            klineObvChart.setOption(buildKLineObvChartOption(klineData));
+            // klineKdjChart.setOption(buildKLineKdjChartOption(klineData));
         }
     }
 });

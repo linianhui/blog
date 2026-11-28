@@ -277,6 +277,12 @@
                     weight: 1
                 };
             }
+            if (config.priceChangeRatio) {
+                return {
+                    value: x.均价,
+                    weight: x.成交量
+                };
+            }
             return {
                 value: x.成交额,
                 weight: x.成交量
@@ -313,6 +319,7 @@
 
     function defaultKlineConfig() {
         return {
+            priceChangeRatio: true,
             ma: {
                 periods: [5, 10, 20, 60, 240]
             },

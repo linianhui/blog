@@ -70,7 +70,7 @@ function buildKLineChartOption(klineData) {
             borderColor0: config.color.green,
             borderColorDoji: config.color.gray,
         },
-        markPoint: buildMarkPoint('元')
+        markPoint: buildMarkPoint(config.priceChangeRatio ? '%' : '元')
     });
 
     if (config.ma.periods) {
@@ -109,7 +109,7 @@ function buildKLineChartOption(klineData) {
         legend: legend,
         grid: grid,
         xAxis: [xAxis],
-        yAxis: [buildChartYAxis({ name: '股价(元)' })],
+        yAxis: [buildChartYAxis({ name: config.priceChangeRatio ? '涨跌幅(%)' : '股价(元)' })],
         series: series
     };
 }

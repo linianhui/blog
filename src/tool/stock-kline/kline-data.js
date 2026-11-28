@@ -44,12 +44,14 @@ function buildKLineData(param, data, config) {
     result.items = [];
     var count = kline.timestamp.length;
     result.count = count;
-    // amount 全为 0（如部分指数/基金）时，无法用 成交额/成交量 计算均价，改用接口返回的原始 OHLC
+    // 涨跌幅模式使用接口原始 OHLC；amount 全为 0 时也无法用成交额/成交量计算均价
     var amountIsAllZero = kline.amount.every(value => value === 0);
+    const useOriginalOhlc = config.priceChangeRatio || amountIsAllZero;
     var avgPrev = 0;
-    if (!amountIsAllZero) {
+    if (!useOriginalOhlc) {
         avgPrev = blog.round(kline.amount[0] / kline.volume[0] / 100, 2);
     }
+    let cumulativeClose = 0;
     for (var index = 0; index < count; index++) {
         var date = blog.dateFormat(moment(kline.timestamp[index]));
         var open;
@@ -57,19 +59,36 @@ function buildKLineData(param, data, config) {
         var high;
         var low;
         var avg;
-        if (amountIsAllZero) {
+        let referencePrice;
+        if (useOriginalOhlc) {
             open = kline.open[index];
             close = kline.close[index];
             high = kline.high[index];
             low = kline.low[index];
             avg = close;
+            referencePrice = index === 0 ? open : kline.close[index - 1];
         } else {
             avg = blog.round(kline.amount[index] / kline.volume[index] / 100, 2);
             open = avgPrev;
             close = avg;
             high = Math.max(avg, avgPrev);
             low = Math.min(avg, avgPrev);
-            avgPrev = avg;
+            referencePrice = avgPrev;
+        }
+
+        const changeRate = config.priceChangeRatio && referencePrice !== 0;
+        const changeAmount = close - open;
+        const dailyChangeRate = open === 0 ? 0 : (close - open) / open * 100;
+        if (changeRate) {
+            open = blog.round(cumulativeClose + (open / referencePrice - 1) * 100, 2);
+            close = blog.round(cumulativeClose + (close / referencePrice - 1) * 100, 2);
+            high = blog.round(cumulativeClose + (high / referencePrice - 1) * 100, 2);
+            low = blog.round(cumulativeClose + (low / referencePrice - 1) * 100, 2);
+            avg = blog.round(cumulativeClose + (avg / referencePrice - 1) * 100, 2);
+            cumulativeClose = close;
+        }
+        if (!useOriginalOhlc) {
+            avgPrev = blog.round(kline.amount[index] / kline.volume[index] / 100, 2);
         }
 
         result.items.push({
@@ -82,8 +101,8 @@ function buildKLineData(param, data, config) {
             最高价: high,
             最低价: low,
             收盘价: close,
-            涨跌额: blog.round(close - open, 2),
-            涨跌幅: blog.round((close - open) / open * 100, 2),
+            涨跌额: blog.round(changeAmount, 2),
+            涨跌幅: changeRate ? blog.round(dailyChangeRate, 2) : blog.round((close - open) / open * 100, 2),
             成交量: kline.volume[index] * 100,
             成交额: kline.amount[index],
             均价: avg,
@@ -103,6 +122,8 @@ function calculateKLine(klineData) {
         return;
     }
     console.log("calculateKLine begin", klineData, klineData.config);
+    klineData.config.ma.priceChangeRatio = klineData.config.priceChangeRatio;
+    klineData.config.boll.priceChangeRatio = klineData.config.priceChangeRatio;
     kline.calculateAndSetMA(klineData.items, klineData.config.ma);
     kline.calculateAndSetMADIFF(klineData.items, klineData.config.madiff);
     kline.calculateAndSetMACD(klineData.items, klineData.config.macd);
