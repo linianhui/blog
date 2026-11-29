@@ -63,7 +63,7 @@ export PATH=$PATH:$APP_MAVEN_BIN_DIR
 APP_DOCKER_DIR=$MY_HOME_APP/_docker
 CONFIG_DOCKER_DIR=$MY_HOME_CONFIG/_docker
 export PATH=$PATH:$APP_DOCKER_DIR
-export DOCKER_HOST='tcp://127.0.0.1:2375'
+export DOCKER_HOST='tcp://192.168.2.201:2375'
 export DOCKER_CONFIG=$CONFIG_DOCKER_DIR
 
 # https://docs.docker.com/machine/

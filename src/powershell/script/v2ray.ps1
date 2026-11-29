@@ -35,7 +35,7 @@ function V2Ray-Upload-Client-Config {
 function V2Ray-Init-Server-And-Client {
     param (
         [string] $ServerHost,
-        [string] $ClientHost = "root@192.168.2.123",
+        [string] $ClientHost = "root@proxy",
         [bool] $DryRun = $False
     )
     $ServerIP = ($ServerHost -split '@')[-1]

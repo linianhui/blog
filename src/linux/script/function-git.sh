@@ -11,12 +11,15 @@ function __git_proxy(){
     local action=${1:-get}
 
     if [ $action = 'set' ] ;then
-        git config --global http.proxy 'socks5://127.0.0.1:1080'
+        git config --global http.proxy 'socks5://proxy:1080'
+        git config --global https.proxy 'socks5://proxy:1080'
     fi
 
     if [ $action = 'unset' ] ;then
         git config --global --unset http.proxy
+        git config --global --unset https.proxy
     fi
 
     git config --global --get http.proxy
+    git config --global --get https.proxy
 }

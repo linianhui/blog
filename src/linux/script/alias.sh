@@ -82,7 +82,7 @@ alias java11='export JAVA_HOME=$JAVA_11_HOME && java -version'
 alias java17='export JAVA_HOME=$JAVA_17_HOME && java -version'
 alias java21='export JAVA_HOME=$JAVA_21_HOME && java -version'
 
-alias proxy='export ALL_PROXY=socks5://127.0.0.1:1080'
+alias proxy='export ALL_PROXY=socks5://proxy:1080'
 alias unproxy='unset ALL_PROXY'
 
 alias redis-server='redis-server ${MY_HOME_CODE_BLOG}/src/redis/install/redis.conf'
