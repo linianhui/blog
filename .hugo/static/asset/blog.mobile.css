@@ -7,11 +7,12 @@ body {
 }
 
 .main {
-  margin: 18px 18px 54px 18px;
+  margin: 24px 16px 64px;
+  padding: 0;
 }
 
 .header-nav-item {
-  margin-left: 12px;
+  margin-left: 14px;
 }
 
 .article {
@@ -24,17 +25,19 @@ body {
 }
 
 .article-meta {
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .article-content {
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .toc {
   top: unset;
   left: 0;
-  bottom: 44px;
+  bottom: 64px;
+  border-radius: 0 12px 0 0;
 }
 
 .toolbar {
@@ -43,10 +46,13 @@ body {
   bottom: 0;
   display: flex;
   justify-content: space-between;
-  box-shadow: 0 0 4px #ccc;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+  background-color: rgba(255, 255, 255, 0.94);
 }
 
 .toolbar a {
   display: inline-block;
-  margin: 10px 18px;
+  margin: 12px 20px;
 }
