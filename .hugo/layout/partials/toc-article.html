@@ -10,7 +10,7 @@
   {{ range .Parent.Pages.ByDate }}
     {{if eq .RelPermalink $currentRelPermalink}}
       <section class="toc-page selected">
-        <span class="toc-page-title">{{.Title}}</span>
+        <a class="toc-page-title" href="javascript:blog.toggleSelectedToc();">{{.Title}}</a>
         {{ .TableOfContents }}
       </section>
     {{- else -}}

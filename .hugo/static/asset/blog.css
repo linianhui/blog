@@ -767,6 +767,26 @@ time {
 .toc section.selected .toc-page-title {
   background-color: var(--bg-muted);
   color: var(--ink);
+  padding-right: 34px;
+}
+
+.toc section.selected .toc-page-title::after {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: FontAwesome;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  content: '\f107';
+}
+
+.toc section.selected.collapsed #TableOfContents {
+  display: none;
+}
+
+.toc section.selected.collapsed .toc-page-title::after {
+  content: '\f105';
 }
 
 .toc nav ul {

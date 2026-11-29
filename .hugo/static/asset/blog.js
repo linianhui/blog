@@ -277,6 +277,15 @@
         refreshStyleOnHeightChange();
     }
 
+    function toggleSelectedToc() {
+        var tocNav = id('TableOfContents');
+        if (!tocNav) {
+            return;
+        }
+        toggleClassNameCore(tocNav.parentElement, 'collapsed');
+        refreshStyleOnHeightChange();
+    }
+
     function getJDSearchUrl(keyword) {
         if (isMobile()) {
             return 'openapp.jdmobile://virtual?params=' + encodeURIComponent('{"des":"productList","keyWord":"' + keyword + '","from":"search","category":"jump"}');
@@ -565,6 +574,7 @@
         toggleClassName: toggleClassName,
         addOnScorllEvent: addOnScorllEvent,
         toggleToc: toggleToc,
+        toggleSelectedToc: toggleSelectedToc,
         getJDSearchUrl: getJDSearchUrl,
         getTBSearchUrl: getTBSearchUrl,
         parseBytes: parseBytes,
