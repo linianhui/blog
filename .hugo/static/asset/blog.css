@@ -125,6 +125,10 @@ time {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+fieldset{
+  padding: 24px;
+}
+
 /* ============================================================
    布局
    ============================================================ */
