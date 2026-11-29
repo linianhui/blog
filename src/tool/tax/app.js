@@ -8,8 +8,8 @@ new Vue({
     el: "#app",
     data: function () {
         return {
-            amount: 5000,
-            month: 1,
+            amount: 6000,
+            month: 12,
             precision: precision,
             rateNameList: rateNameList,
             rateName: rateName,

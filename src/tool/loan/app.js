@@ -5,7 +5,7 @@ var actionsParam = locationParam.actions || [];
 var defaultLoan = {
     totalPrincipal: 1000000,
     beginDate: blog.dateAddMonths(blog.dateNow(), -12),
-    totalNumberOfRepayment: 240,
+    totalNumberOfRepayment: 120,
     yearRate: 3.5,
     repaymentDayOfMonth: 1
 };
