@@ -4,16 +4,16 @@
     #mermaid-1617442413770 {
       font-family: "trebuchet ms", verdana, arial, sans-serif;
       font-size: 16px;
-      fill: #333;
+      fill: #3d444d;
     }
 
     #mermaid-1617442413770 .error-icon {
-      fill: #552222;
+      fill: #a83633;
     }
 
     #mermaid-1617442413770 .error-text {
-      fill: #552222;
-      stroke: #552222;
+      fill: #a83633;
+      stroke: #a83633;
     }
 
     #mermaid-1617442413770 .edge-thickness-normal {
@@ -37,12 +37,12 @@
     }
 
     #mermaid-1617442413770 .marker {
-      fill: #333333;
-      stroke: #333333;
+      fill: #3d444d;
+      stroke: #3d444d;
     }
 
     #mermaid-1617442413770 .marker.cross {
-      stroke: #333333;
+      stroke: #3d444d;
     }
 
     #mermaid-1617442413770 svg {
@@ -51,36 +51,36 @@
     }
 
     #mermaid-1617442413770 .actor {
-      stroke: hsl(259.6261682243, 59.7765363128%, 87.9019607843%);
-      fill: #ECECFF;
+      stroke: #d9e1f2;
+      fill: #e6edf9;
     }
 
     #mermaid-1617442413770 text.actor &gt;
 
     tspan {
-      fill: black;
+      fill: #1f2328;
       stroke: none;
     }
 
     #mermaid-1617442413770 .actor-line {
-      stroke: grey;
+      stroke: #6e7781;
     }
 
     #mermaid-1617442413770 .messageLine0 {
       stroke-width: 1.5;
       stroke-dasharray: none;
-      stroke: #333;
+      stroke: #3d444d;
     }
 
     #mermaid-1617442413770 .messageLine1 {
       stroke-width: 1.5;
       stroke-dasharray: 2, 2;
-      stroke: #333;
+      stroke: #3d444d;
     }
 
     #mermaid-1617442413770 #arrowhead path {
-      fill: #333;
-      stroke: #333;
+      fill: #3d444d;
+      stroke: #3d444d;
     }
 
     #mermaid-1617442413770 .sequenceNumber {
@@ -88,29 +88,29 @@
     }
 
     #mermaid-1617442413770 #sequencenumber {
-      fill: #333;
+      fill: #3d444d;
     }
 
     #mermaid-1617442413770 #crosshead path {
-      fill: #333;
-      stroke: #333;
+      fill: #3d444d;
+      stroke: #3d444d;
     }
 
     #mermaid-1617442413770 .messageText {
-      fill: #333;
-      stroke: #333;
+      fill: #3d444d;
+      stroke: #3d444d;
     }
 
     #mermaid-1617442413770 .labelBox {
-      stroke: hsl(259.6261682243, 59.7765363128%, 87.9019607843%);
-      fill: #ECECFF;
+      stroke: #d9e1f2;
+      fill: #e6edf9;
     }
 
     #mermaid-1617442413770 .labelText,
     #mermaid-1617442413770 .labelText &gt;
 
     tspan {
-      fill: black;
+      fill: #1f2328;
       stroke: none;
     }
 
@@ -118,43 +118,43 @@
     #mermaid-1617442413770 .loopText &gt;
 
     tspan {
-      fill: black;
+      fill: #1f2328;
       stroke: none;
     }
 
     #mermaid-1617442413770 .loopLine {
       stroke-width: 2px;
       stroke-dasharray: 2, 2;
-      stroke: hsl(259.6261682243, 59.7765363128%, 87.9019607843%);
-      fill: hsl(259.6261682243, 59.7765363128%, 87.9019607843%);
+      stroke: #d9e1f2;
+      fill: #d9e1f2;
     }
 
     #mermaid-1617442413770 .note {
-      stroke: #aaaa33;
-      fill: #fff5ad;
+      stroke: #c9a227;
+      fill: #f6ecd2;
     }
 
     #mermaid-1617442413770 .noteText,
     #mermaid-1617442413770 .noteText &gt;
 
     tspan {
-      fill: black;
+      fill: #1f2328;
       stroke: none;
     }
 
     #mermaid-1617442413770 .activation0 {
-      fill: #f4f4f4;
-      stroke: #666;
+      fill: #f2f4f7;
+      stroke: #4b5563;
     }
 
     #mermaid-1617442413770 .activation1 {
-      fill: #f4f4f4;
-      stroke: #666;
+      fill: #f2f4f7;
+      stroke: #4b5563;
     }
 
     #mermaid-1617442413770 .activation2 {
-      fill: #f4f4f4;
-      stroke: #666;
+      fill: #f2f4f7;
+      stroke: #4b5563;
     }
 
     #mermaid-1617442413770:root {
@@ -167,16 +167,16 @@
   </style>
   <g></g>
   <g>
-    <line id="actor0" x1="75" y1="5" x2="75" y2="342" class="actor-line" stroke-width="0.5px" stroke="#999"></line>
-    <rect x="0" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" rx="3" ry="3" class="actor"></rect><text
+    <line id="actor0" x1="75" y1="5" x2="75" y2="342" class="actor-line" stroke-width="0.5px" stroke="#6e7781"></line>
+    <rect x="0" y="0" fill="#f2f4f7" stroke="#4b5563" width="150" height="65" rx="3" ry="3" class="actor"></rect><text
       x="75" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor"
       style="text-anchor: middle; font-size: 14px; font-weight: 400; font-family: Open-Sans, sans-serif;">
       <tspan x="75" dy="0">A</tspan>
     </text>
   </g>
   <g>
-    <line id="actor1" x1="275" y1="5" x2="275" y2="342" class="actor-line" stroke-width="0.5px" stroke="#999"></line>
-    <rect x="200" y="0" fill="#eaeaea" stroke="#666" width="150" height="65" rx="3" ry="3" class="actor"></rect><text
+    <line id="actor1" x1="275" y1="5" x2="275" y2="342" class="actor-line" stroke-width="0.5px" stroke="#6e7781"></line>
+    <rect x="200" y="0" fill="#f2f4f7" stroke="#4b5563" width="150" height="65" rx="3" ry="3" class="actor"></rect><text
       x="275" y="32.5" dominant-baseline="central" alignment-baseline="central" class="actor"
       style="text-anchor: middle; font-size: 14px; font-weight: 400; font-family: Open-Sans, sans-serif;">
       <tspan x="275" dy="0">B</tspan>
@@ -190,9 +190,9 @@
   </defs>
   <defs>
     <marker id="crosshead" markerWidth="15" markerHeight="8" orient="auto" refX="16" refY="4">
-      <path fill="black" stroke="#000000" stroke-width="1px" d="M 9,2 V 6 L16,4 Z" style="stroke-dasharray: 0, 0;">
+      <path fill="#1f2328" stroke="#1f2328" stroke-width="1px" d="M 9,2 V 6 L16,4 Z" style="stroke-dasharray: 0, 0;">
       </path>
-      <path fill="none" stroke="#000000" stroke-width="1px" d="M 0,1 L 6,7 M 6,1 L 0,7" style="stroke-dasharray: 0, 0;">
+      <path fill="none" stroke="#1f2328" stroke-width="1px" d="M 0,1 L 6,7 M 6,1 L 0,7" style="stroke-dasharray: 0, 0;">
       </path>
     </marker>
   </defs>
@@ -227,14 +227,14 @@
   <line x1="75" y1="257" x2="275" y2="257" class="messageLine1" stroke-width="2" stroke="none"
     marker-end="url(#arrowhead)" style="stroke-dasharray: 3, 3; fill: none;"></line>
   <g>
-    <rect x="0" y="277" fill="#eaeaea" stroke="#666" width="150" height="65" rx="3" ry="3" class="actor"></rect><text
+    <rect x="0" y="277" fill="#f2f4f7" stroke="#4b5563" width="150" height="65" rx="3" ry="3" class="actor"></rect><text
       x="75" y="309.5" dominant-baseline="central" alignment-baseline="central" class="actor"
       style="text-anchor: middle; font-size: 14px; font-weight: 400; font-family: Open-Sans, sans-serif;">
       <tspan x="75" dy="0">A</tspan>
     </text>
   </g>
   <g>
-    <rect x="200" y="277" fill="#eaeaea" stroke="#666" width="150" height="65" rx="3" ry="3" class="actor"></rect><text
+    <rect x="200" y="277" fill="#f2f4f7" stroke="#4b5563" width="150" height="65" rx="3" ry="3" class="actor"></rect><text
       x="275" y="309.5" dominant-baseline="central" alignment-baseline="central" class="actor"
       style="text-anchor: middle; font-size: 14px; font-weight: 400; font-family: Open-Sans, sans-serif;">
       <tspan x="275" dy="0">B</tspan>

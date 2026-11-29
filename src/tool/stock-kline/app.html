@@ -11,7 +11,7 @@
 
   fieldset {
     border: unset;
-    box-shadow: 0 0 2px #ccc;
+    box-shadow: 0 1px 2px rgba(31, 35, 40, 0.06), 0 4px 16px rgba(31, 35, 40, 0.07);
     max-width: 100%;
     min-width: 100%;
     margin-top: 1em;
@@ -21,7 +21,7 @@
 
   legend {
     background-color: #FFF;
-    color: #909399;
+    color: #6e7781;
   }
 </style>
 
@@ -39,7 +39,7 @@
             <span v-for="item in sortedSymbolHistory" :key="item.code" style="position:relative;display:inline-block">
               <el-radio-button :label="item.code">{{ item.name }} ({{ item.code }})</el-radio-button>
               <i class="el-icon-close" @click.stop="removeSymbol(item.code)"
-                style="position:absolute;top:-6px;right:-6px;font-size:11px;cursor:pointer;color:#999;background:#fff;border-radius:50%;padding:1px;line-height:1"
+                style="position:absolute;top:-6px;right:-6px;font-size:11px;cursor:pointer;color:#6e7781;background:#fff;border-radius:50%;padding:1px;line-height:1"
                 title="从历史中删除"></i>
             </span>
           </el-radio-group>

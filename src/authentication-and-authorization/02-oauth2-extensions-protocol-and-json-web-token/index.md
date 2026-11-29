@@ -121,7 +121,7 @@ JSON各项属性含义如下(其中有些信息是在JSON Web Token中定义的�
 
 我们先来看一个简单的示例 : 
 <code>
-<span style="color: #0000ff;">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span>.<span style="color: #008000;">eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Imxpbmlhbmh1aSJ9</span>.<span style="color: #ff0000;">hnOfZb95jFwQsYj3qlgFbUu1rKpfTE6AzgXZidEGGTk</span>
+<span style="color: #0a5dc2;">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span>.<span style="color: #2e9e5b;">eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Imxpbmlhbmh1aSJ9</span>.<span style="color: #d64541;">hnOfZb95jFwQsYj3qlgFbUu1rKpfTE6AzgXZidEGGTk</span>
 </code>
 
 就是这么一堆看起来像是乱码一样的字符串。JWT由3部分构成 : header.payload.signature，每个部分由`.`来分割开来。
@@ -139,7 +139,7 @@ header是一个有效的JSON，其中通常包含了两部分 : token类型和�
 
 对这个JSON采用base64编码后就是第1部分
 <code>
-<span style="color: #0000ff;">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span>
+<span style="color: #0a5dc2;">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</span>
 </code>
 
 ## 4.2 Payload {#json-web-token-payload}
@@ -155,7 +155,7 @@ header是一个有效的JSON，其中通常包含了两部分 : token类型和�
 
 对这个JSON采用base64编码后就是第2部分
 <code>
-<span style="color: #008000;">eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Imxpbmlhbmh1aSJ9</span>
+<span style="color: #2e9e5b;">eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Imxpbmlhbmh1aSJ9</span>
 </code>
 
 ## 4.3 Signature {#json-web-token-signature}
@@ -169,7 +169,7 @@ HMACSHA256(
 )
 ```
 
-token生成方使用header中指定的签名算法对`header.payload`部分进行签名，得到的第3部分<code><span style="color: #ff0000;">hnOfZb95jFwQsYj3qlgFbUu1rKpfTE6AzgXZidEGGTk</span></code>,然后组合成一个完整的JWT字符串 . 而token消费方在拿到token后, 使用同样的签名算法来生成签名，用来判断`header`和`payload`部分有没有被篡改过，因为签名的密钥是只有通信双方知道的，所以可以保证这部分信息不被第三方所篡改。
+token生成方使用header中指定的签名算法对`header.payload`部分进行签名，得到的第3部分<code><span style="color: #d64541;">hnOfZb95jFwQsYj3qlgFbUu1rKpfTE6AzgXZidEGGTk</span></code>,然后组合成一个完整的JWT字符串 . 而token消费方在拿到token后, 使用同样的签名算法来生成签名，用来判断`header`和`payload`部分有没有被篡改过，因为签名的密钥是只有通信双方知道的，所以可以保证这部分信息不被第三方所篡改。
 
 ## 4.4 JWT Claims {#json-web-token-signature}
 

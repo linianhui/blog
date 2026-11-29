@@ -278,8 +278,7 @@ time {
 .article-copyright {
   position: absolute;
   display: inline-block;
-  left: 32px;
-  padding-top: 4px;
+  padding-top: 8px;
   font-size: 12px;
   font-weight: normal;
 }

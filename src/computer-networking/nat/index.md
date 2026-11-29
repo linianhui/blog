@@ -24,7 +24,7 @@ displayed_on_home: true
 
 | Source IP                            | Destination IP |
 | :----------------------------------- | :------------- |
-| <font color='#DC143C'>1.1.1.1</font> | 9.9.9.9        |
+| <font color='#d64541'>1.1.1.1</font> | 9.9.9.9        |
 
 
 ## 1.2 DNAT {#dnat}
@@ -35,7 +35,7 @@ displayed_on_home: true
 
 | Source IP   | Destination IP                       |
 | :---------- | :----------------------------------- |
-| 192.168.2.2 | <font color='#009a61'>2.2.2.2</font> |
+| 192.168.2.2 | <font color='#2e9e5b'>2.2.2.2</font> |
 
 
 # 2 PAT {#pat}
@@ -52,7 +52,7 @@ displayed_on_home: true
 
 | Source IP   | Source Port | Destination IP | Destination Port                  |
 | :---------- | :---------- | :------------- | :-------------------------------- |
-| 192.168.2.2 | 6666        | 9.9.9.9        | <font color='#1C86EE'>8080</font> |
+| 192.168.2.2 | 6666        | 9.9.9.9        | <font color='#0a5dc2'>8080</font> |
 
 # 3 NAPT {#napt}
 
@@ -62,14 +62,14 @@ displayed_on_home: true
 
 | Source IP                            | Source Port                       | Destination IP | Destination Port |
 | :----------------------------------- | :-------------------------------- | :------------- | :--------------- |
-| <font color='#DC143C'>1.1.1.1</font> | <font color='#1C86EE'>7777</font> | 9.9.9.9        | 80               |
+| <font color='#d64541'>1.1.1.1</font> | <font color='#0a5dc2'>7777</font> | 9.9.9.9        | 80               |
 
 
 或者重写目标地址的IP和端口号。比如把发往 `9.9.9.9:80` 的数据重写为发往 `2.2.2.2:8080`，以此可以可以实现数据包转发的目的（如果可以动态的轮询转发给多个IP, 则也可以实现负载均衡的目的）。重写后如下 : 
 
 | Source IP   | Source Port | Destination IP                       | Destination Port                  |
 | :---------- | :---------- | :----------------------------------- | :-------------------------------- |
-| 192.168.2.2 | 6666        | <font color='#009a61'>2.2.2.2</font> | <font color='#1C86EE'>8080</font> |
+| 192.168.2.2 | 6666        | <font color='#2e9e5b'>2.2.2.2</font> | <font color='#0a5dc2'>8080</font> |
 
 
 根据NAPT设备对转换的策略，可以得到一下4种类型的NAPT。示例如下 : 
@@ -82,19 +82,19 @@ displayed_on_home: true
 
 ### 3.1.1 Full Cone NAT {#full-cone-nat}
 
-映射建立后，允许外部的 <font color='#009a61'>Any IP</font> : <font color='#009a61'>Any Port</font> 访问映射的 `NAT IP:NAT Port`。
+映射建立后，允许外部的 <font color='#2e9e5b'>Any IP</font> : <font color='#2e9e5b'>Any Port</font> 访问映射的 `NAT IP:NAT Port`。
 
 ![Full Cone NAT](full-cone.svg)
 
 ### 3.1.2 Address Restricted Cone NAT {#address-restricted-cone-nat}
 
-映射建立后，允许外部的 <font color='#EEC900'>Destination IP</font> : <font color='#009a61'>Any Port</font> 访问映射的 `NAT IP:NAT Port`。
+映射建立后，允许外部的 <font color='#c9a227'>Destination IP</font> : <font color='#2e9e5b'>Any Port</font> 访问映射的 `NAT IP:NAT Port`。
 
 ![Address Restricted Cone NAT](address-restricted-cone.svg)
 
 ### 3.1.3 Address Port Restricted Cone NAT {#address-port-restricted-cone-nat}
 
-映射建立后，允许外部的 <font color='#EEC900'>Destination IP</font> : <font color='#EEC900'>Destination Port</font> 访问映射的 `NAT IP:NAT Port`。
+映射建立后，允许外部的 <font color='#c9a227'>Destination IP</font> : <font color='#c9a227'>Destination Port</font> 访问映射的 `NAT IP:NAT Port`。
 
 ![Port Restricted Cone NAT](address-port-restricted-cone.svg)
 
@@ -102,7 +102,7 @@ displayed_on_home: true
 
 由`Source`方发送数据包触发，根据 `Source IP:Source Port` 和 `Destination IP:Destination Port` 为唯一标识，在NAPT中建立映射关系。
 
-映射建立后，允许外部的 <font color='#EEC900'>Destination IP</font> : <font color='#EEC900'>Destination Port</font> 访问映射的 `NAT IP:NAT Port`。
+映射建立后，允许外部的 <font color='#c9a227'>Destination IP</font> : <font color='#c9a227'>Destination Port</font> 访问映射的 `NAT IP:NAT Port`。
 
 ![Symmetric NAT](symmetric.svg)
 
