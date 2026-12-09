@@ -20,6 +20,7 @@ function Link-Reset-Home-All {
     Link-Reset-Home -Path '.copilot'
     Link-Reset-Home -Path '.dotnet'
     Link-Reset-Home -Path '.m2'
+    Link-Reset-Home -Path '.npmrc'
     Link-Reset-Home -Path '.ssh'
     Link-Reset-Home -Path '.vscode'
     Link-Reset-Home -Path '.vscode-shared'

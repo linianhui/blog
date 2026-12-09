@@ -170,9 +170,9 @@ function Env-SetNodeEnvironmentVariable() {
     Env-TrySetVariable -Variable 'NODE_PATH' -Value $APP_NODE_MODULES_DIR
     Env-TryAppendPathVariable -Value $APP_NODE_DIR
 
-    npm config set cache $CACHE_NODE_DIR --global
-    npm config set registry "http://registry.npmmirror.com" --global
-    npm install -g cnpm --registry=http://registry.npmmirror.com
+    npm config set cache $CACHE_NODE_DIR --user
+    npm config set registry "https://registry.npmmirror.com" --user
+    #npm install -g cnpm --registry=http://registry.npmmirror.com
 }
 
 
