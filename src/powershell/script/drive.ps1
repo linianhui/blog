@@ -150,11 +150,11 @@ function Drive-Assign-Letter-By-Guid {
         }
 
         if (-not $partition) {
-            throw "未找到 Volume GUID 为 $VolumeGuid 的分区。请检查 GUID 是否正确。"
+            throw "$VolumeGuid Partition Not Found"
         }
 
         if ($partition.DriveLetter) {
-            Write-Warning "该分区当前已分配盘符: $($partition.DriveLetter):"
+            Write-Warning "$($partition.DriveLetter):"
             #$confirm = Read-Host "是否覆盖原有盘符并分配为 ${DriveLetter}: ? (Y/N)"
             #if ($confirm -ne 'Y') { return }
             return
@@ -163,10 +163,10 @@ function Drive-Assign-Letter-By-Guid {
         # 2. 执行分配
         Set-Partition -InputObject $partition -NewDriveLetter $DriveLetter
 
-        Write-Host "✅ 成功: 已将盘符 ${DriveLetter}: 分配给 GUID $VolumeGuid" -ForegroundColor Green
+        Write-Host "${DriveLetter}: $VolumeGuid" -ForegroundColor Green
     }
     catch {
-        Write-Error "❌ 失败: $_"
+        Write-Error "Error : $_"
     }
 }
 
@@ -187,11 +187,11 @@ function Drive-Remove-Letter-By-Guid {
         }
 
         if (-not $partition) {
-            throw "未找到 Volume GUID 为 $VolumeGuid 的分区。"
+            throw "$VolumeGuid Partition Not Found"
         }
 
         if (-not $partition.DriveLetter) {
-            Write-Warning "该分区当前没有分配盘符，无需移除。"
+            Write-Warning "$VolumeGuid Partition has no assigned."
             return
         }
 
@@ -201,10 +201,10 @@ function Drive-Remove-Letter-By-Guid {
         # 2. 执行移除
         Remove-PartitionAccessPath -InputObject $partition -AccessPath $accessPath
 
-        Write-Host "✅ 成功: 已移除 GUID $VolumeGuid 的盘符 ${currentLetter}:" -ForegroundColor Yellow
+        Write-Host " $VolumeGuid Removed ${currentLetter}:" -ForegroundColor Yellow
     }
     catch {
-        Write-Error "❌ 失败: $_"
+        Write-Error "Error: $_"
     }
 }
 
