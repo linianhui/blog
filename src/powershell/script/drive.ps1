@@ -150,11 +150,11 @@ function Drive-Assign-Letter-By-Guid {
         }
 
         if (-not $partition) {
-            throw "$VolumeGuid Partition Not Found"
+            throw "$VolumeGuid : 404"
         }
 
         if ($partition.DriveLetter) {
-            Write-Warning "$($partition.DriveLetter):"
+            Write-Warning "$VolumeGuid : $($partition.DriveLetter)"
             #$confirm = Read-Host "是否覆盖原有盘符并分配为 ${DriveLetter}: ? (Y/N)"
             #if ($confirm -ne 'Y') { return }
             return
@@ -163,10 +163,10 @@ function Drive-Assign-Letter-By-Guid {
         # 2. 执行分配
         Set-Partition -InputObject $partition -NewDriveLetter $DriveLetter
 
-        Write-Host "${DriveLetter}: $VolumeGuid" -ForegroundColor Green
+        Write-Host "$VolumeGuid : ${DriveLetter}" -ForegroundColor Green
     }
     catch {
-        Write-Error "Error : $_"
+        Write-Error "$VolumeGuid : $_"
     }
 }
 
@@ -191,7 +191,7 @@ function Drive-Remove-Letter-By-Guid {
         }
 
         if (-not $partition.DriveLetter) {
-            Write-Warning "$VolumeGuid Partition has no assigned."
+            Write-Warning "$VolumeGuid : "
             return
         }
 
@@ -201,10 +201,10 @@ function Drive-Remove-Letter-By-Guid {
         # 2. 执行移除
         Remove-PartitionAccessPath -InputObject $partition -AccessPath $accessPath
 
-        Write-Host " $VolumeGuid Removed ${currentLetter}:" -ForegroundColor Yellow
+        Write-Host "$VolumeGuid : " -ForegroundColor Yellow
     }
     catch {
-        Write-Error "Error: $_"
+        Write-Error "$VolumeGuid : $_"
     }
 }
 
@@ -226,13 +226,13 @@ function Drive-Fill-Disk {
     $letter = $Drive.Trim().TrimEnd(':').ToUpperInvariant()
     $volume = Get-Volume -DriveLetter $letter -ErrorAction SilentlyContinue
     if (-not $volume) {
-        Write-Error "❌ 失败: 未找到盘符 ${letter}: 对应的分区。"
+        Write-Error "${letter}: 404"
         return
     }
 
     $root = "${letter}:\"
     if (-not (Test-Path -LiteralPath $root)) {
-        Write-Error "❌ 失败: ${root} 不可访问。"
+        Write-Error "${letter}: 401"
         return
     }
 
